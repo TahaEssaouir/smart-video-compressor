@@ -1,0 +1,7 @@
+{$SVC_DOMAIN} {
+	# Uploads arrive as 32 MiB chunks and downloads can weigh tens of GB:
+	# stream both ways without buffering or compression.
+	reverse_proxy backend:8000 {
+		flush_interval -1
+	}
+}

@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-signal: var(--signal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-panel: var(--panel);
+  --color-hairline: var(--hairline);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Control room: warm graphite like an edit suite, one amber "tally" accent. */
+:root {
+  --background: oklch(0.162 0.004 70);
+  --foreground: oklch(0.955 0.006 85);
+  --card: oklch(0.195 0.005 70);
+  --card-foreground: oklch(0.955 0.006 85);
+  --panel: oklch(0.178 0.004 70);
+  --popover: oklch(0.215 0.005 70);
+  --popover-foreground: oklch(0.955 0.006 85);
+  --primary: oklch(0.82 0.155 74);
+  --primary-foreground: oklch(0.2 0.03 70);
+  --secondary: oklch(0.24 0.005 70);
+  --secondary-foreground: oklch(0.955 0.006 85);
+  --muted: oklch(0.235 0.005 70);
+  --muted-foreground: oklch(0.69 0.01 80);
+  --accent: oklch(0.26 0.006 70);
+  --accent-foreground: oklch(0.955 0.006 85);
+  --destructive: oklch(0.69 0.19 27);
+  --border: oklch(1 0 0 / 8%);
+  --hairline: oklch(1 0 0 / 5.5%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.82 0.155 74 / 70%);
+  --signal: oklch(0.82 0.155 74);
+  --success: oklch(0.79 0.14 155);
+  --warning: oklch(0.83 0.13 85);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: oklch(0.82 0.155 74 / 30%);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="radio"],
+  [role="switch"],
+  [role="option"],
+  [role="combobox"],
+  [role="tab"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(1 0 0 / 7%) 0 1px,
+      transparent 1px 7px
+    );
+  }
+  .grain-grid {
+    background-image:
+      linear-gradient(oklch(1 0 0 / 2.5%) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(1 0 0 / 2.5%) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

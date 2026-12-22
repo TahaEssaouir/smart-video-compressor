@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      SVC_CORS_ORIGINS: http://localhost:3000
+      SVC_MAX_CONCURRENT_JOBS: "1"
+      # Set a value to require an access code from the interface.
+      SVC_ACCESS_CODE: ""
+    volumes:
+      # Bind to a fast local SSD with room for the source plus the export.
+      - ./backend/storage:/data/storage
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

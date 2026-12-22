@@ -1,0 +1,17 @@
+backend/.venv/
+__pycache__/
+*.pyc
+backend/storage/**/*
+!backend/storage/*/
+!backend/storage/*/.gitkeep
+test-media/
+*.log
+
+frontend/node_modules/
+frontend/.next/
+frontend/.env*.local
+
+.netlify
+.vercel
+deploy/oracle/.env
+deploy/oracle/storage/
