@@ -91,8 +91,8 @@ Pourquoi pas Hugging Face Spaces : depuis juillet 2026, les Spaces Docker et Gra
 4. En SSH sur la VM :
 
    ```bash
-   git clone https://github.com/<compte>/smart-video-compressor.git
-   bash smart-video-compressor/deploy/oracle/setup.sh https://<site>.vercel.app
+   git clone https://github.com/TahaEssaouir/smart-video-compressor.git
+   bash smart-video-compressor/deploy/oracle/setup.sh https://smart-video-compressor-kohl.vercel.app
    ```
 
    Le script installe Docker, ouvre les ports dans le pare-feu de la VM, génère `deploy/oracle/.env` (domaine, origine autorisée, code d'accès), construit l'image (FFmpeg arm64 avec x265, SVT-AV1, x264, libvmaf) et démarre Caddy, qui obtient le certificat HTTPS. Il affiche l'adresse finale (par exemple `https://152-70-1-2.sslip.io`) et le code d'accès.
