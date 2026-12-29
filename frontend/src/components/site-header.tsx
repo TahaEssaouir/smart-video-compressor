@@ -57,7 +57,7 @@ function SystemStatus() {
       ? "Connexion…"
       : !system.ready
         ? "Détection des encodeurs…"
-        : `FFmpeg ${system.ffmpeg_version.split("-")[0]}${hardware.length ? ` · ${hardware[0].vendor}` : ""}`;
+        : `FFmpeg${system.ffmpeg_version.startsWith("N-") ? "" : ` ${system.ffmpeg_version.split("-")[0]}`}${hardware.length ? ` · ${hardware[0].vendor}` : ""}`;
 
   return (
     <Tooltip>

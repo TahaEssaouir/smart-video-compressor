@@ -1,25 +1,40 @@
+# Local installation: the interface and the API only listen on this computer.
+# Optional settings go in a `.env` file next to this one (see .env.example).
+name: smart-video-compressor
+
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      additional_contexts:
+        certs: ./deploy/docker/certs
+    image: smart-video-compressor-backend
+    init: true
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${SVC_API_PORT:-8000}:8000"
     environment:
-      SVC_CORS_ORIGINS: http://localhost:3000
-      SVC_MAX_CONCURRENT_JOBS: "1"
-      # Set a value to require an access code from the interface.
-      SVC_ACCESS_CODE: ""
+      # Nested so that only this dedicated folder is ever cleaned up.
+      SVC_STORAGE_DIR: /data/smart-video-compressor
+      SVC_CORS_ORIGINS: http://localhost:${SVC_WEB_PORT:-3000},http://127.0.0.1:${SVC_WEB_PORT:-3000}
+      SVC_MAX_CONCURRENT_JOBS: ${SVC_MAX_CONCURRENT_JOBS:-1}
+      SVC_ACCESS_CODE: ${SVC_ACCESS_CODE:-}
+      SVC_SESSION_TTL: ${SVC_SESSION_TTL:-21600}
     volumes:
-      # Bind to a fast local SSD with room for the source plus the export.
-      - ./backend/storage:/data/storage
-    restart: unless-stopped
+      # Fast disk with room for the source plus the export.
+      - ${SVC_HOST_STORAGE:-./docker-data}:/data
+    stop_grace_period: 30s
 
   frontend:
     build:
       context: ./frontend
+      additional_contexts:
+        certs: ./deploy/docker/certs
       args:
-        NEXT_PUBLIC_API_URL: http://localhost:8000
+        NEXT_PUBLIC_API_URL: http://localhost:${SVC_API_PORT:-8000}
+    image: smart-video-compressor-frontend
+    init: true
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${SVC_WEB_PORT:-3000}:3000"
     depends_on:
-      - backend
-    restart: unless-stopped
+      backend:
+        condition: service_healthy

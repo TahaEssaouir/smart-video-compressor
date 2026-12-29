@@ -63,13 +63,15 @@ npm run dev          # ou : npm run build ; npm start
 
 Au démarrage, le backend vide les dossiers `storage/` (aucun état ne survit à un redémarrage : ce sont des orphelins), puis détecte les encodeurs disponibles. Les encodeurs matériels sont **testés réellement** par un court encodage : un encodeur listé par FFmpeg mais sans pilote ou sans carte compatible n'est pas proposé.
 
-### Docker
+### Docker (installation la plus simple)
 
-```bash
-docker compose up --build
-```
+Seul [Docker Desktop](https://www.docker.com/products/docker-desktop/) est nécessaire : Python, Node.js et FFmpeg sont inclus dans les images. Voir le guide pas à pas dans [`DOCKER.md`](DOCKER.md).
 
-L'image backend embarque une build FFmpeg statique avec x265, SVT-AV1, x264 et libvmaf. Les fichiers sont stockés dans `backend/storage` (montage hôte) : placez le projet sur un SSD avec assez d'espace. L'accélération matérielle n'est pas disponible dans le conteneur sans configuration supplémentaire (`--gpus` pour NVENC, `/dev/dri` pour QSV).
+- Windows : double-cliquez sur `start-docker.bat`, puis `stop-docker.bat` pour arrêter.
+- macOS / Linux : `bash start-docker.sh`, puis `bash stop-docker.sh`.
+- Manuellement : `docker compose up -d --build --wait`, puis `docker compose down`.
+
+L'image backend embarque une build FFmpeg statique avec x265, SVT-AV1, x264 et libvmaf (amd64 et arm64). Les ports et le dossier de stockage se règlent dans `.env` (modèle : `.env.example`). L'accélération matérielle n'est pas activée dans le conteneur.
 
 ### Déploiement public gratuit (Vercel + Oracle Cloud Always Free)
 
