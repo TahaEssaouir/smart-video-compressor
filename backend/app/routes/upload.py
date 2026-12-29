@@ -48,12 +48,14 @@ async def init_upload(body: UploadInitRequest) -> UploadState:
     if body.size > settings.max_upload_size:
         raise HTTPException(413, "Fichier trop volumineux pour la configuration actuelle.")
 
-    available = free_space(settings.uploads_dir)
+    reserved = registry.pending_upload_bytes()
+    available = max(free_space(settings.uploads_dir) - reserved, 0)
     needed = body.size + settings.disk_safety_margin
     if available < needed:
+        detail = " (hors imports en cours)" if reserved else ""
         raise HTTPException(
             507,
-            f"Espace disque insuffisant : {available / 1024**3:.1f} Go libres, "
+            f"Espace disque insuffisant : {available / 1024**3:.1f} Go libres{detail}, "
             f"{needed / 1024**3:.1f} Go nécessaires pour l'import.",
         )
 

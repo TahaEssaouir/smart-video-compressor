@@ -40,7 +40,7 @@ export default function Home() {
               Vos rushes de podcast, bien plus légers. La qualité, vérifiée.
             </h1>
             <p className="mt-4 max-w-2xl text-pretty text-muted-foreground sm:text-lg">
-              Importez une vidéo de 40 Go, choisissez un profil, récupérez un fichier compressé dont la qualité est mesurée objectivement face à l&apos;original.
+              Importez une ou plusieurs vidéos de 40 Go, choisissez un profil, récupérez un fichier compressé dont la qualité est mesurée objectivement face à l&apos;original.
             </p>
             <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
               {FACTS.map((fact) => (

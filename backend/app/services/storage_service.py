@@ -64,6 +64,16 @@ class Registry:
         with self._lock:
             return self.videos.get(video_id)
 
+    def pending_upload_bytes(self) -> int:
+        """Bytes still expected by uploads in progress, already promised on disk."""
+        cutoff = time.time() - 600  # an abandoned upload stops reserving space
+        with self._lock:
+            return sum(
+                v.size - v.received
+                for v in self.videos.values()
+                if v.status == "uploading" and v.last_activity >= cutoff
+            )
+
     def add_job(self, job: "Job") -> None:
         with self._lock:
             self.jobs[job.id] = job

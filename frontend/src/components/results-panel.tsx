@@ -141,9 +141,10 @@ interface ResultsPanelProps {
   analysis: VideoAnalysis;
   onRetry: () => void;
   onNewVideo: () => void;
+  newVideoLabel?: string;
 }
 
-export function ResultsPanel({ jobId, result, analysis, onRetry, onNewVideo }: ResultsPanelProps) {
+export function ResultsPanel({ jobId, result, analysis, onRetry, onNewVideo, newVideoLabel = "Nouvelle vidéo" }: ResultsPanelProps) {
   const [downloadStarted, setDownloadStarted] = useState(result.downloaded);
   const stats = [
     { label: "Taille originale", value: formatBytes(result.original_size, 2) },
@@ -177,7 +178,7 @@ export function ResultsPanel({ jobId, result, analysis, onRetry, onNewVideo }: R
           </Button>
           <Button variant="ghost" size="lg" className="h-12 px-4 text-muted-foreground sm:ml-auto" onClick={onNewVideo}>
             <Upload data-icon="inline-start" />
-            Nouvelle vidéo
+            {newVideoLabel}
           </Button>
         </div>
         {downloadStarted && (

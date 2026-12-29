@@ -111,7 +111,7 @@ Limites à connaître : pas d'encodeur matériel sur ces VM (x265 logiciel sur 4
 
 ## 4. Utilisation
 
-1. **Import** — déposez la vidéo (ou « Sélectionner une vidéo »). L'envoi se fait par fragments de 32 Mo écrits directement sur disque. En cas de coupure, l'envoi reprend automatiquement ; si vous resélectionnez le même fichier après un rechargement, il reprend là où il s'était arrêté.
+1. **Import** — déposez une ou plusieurs vidéos (ou « Sélectionner des vidéos »). Deux envois avancent en parallèle, par fragments de 32 Mo écrits directement sur disque. En cas de coupure, l'envoi reprend automatiquement ; si vous resélectionnez le même fichier après un rechargement, il reprend là où il s'était arrêté. Cliquez sur une vidéo de la liste pour afficher son analyse, ses réglages ou son résultat. « Appliquer aux autres » copie les réglages courants, et « Tout compresser » place toutes les vidéos prêtes en file d'attente, traitées dans l'ordre. La liste reste en mémoire côté serveur : aucune base de données.
 2. **Analyse** — FFprobe extrait résolution, durée, cadence, codec, débit, format de pixel, profondeur de couleur, sous-échantillonnage, colorimétrie / HDR et pistes audio. Les sources Canon sont signalées (métadonnées, nommage `MVI_xxxx`, `A001C002…`, conteneur MXF XF-AVC).
 3. **Profil** — trois profils, un recommandé selon la source :
 

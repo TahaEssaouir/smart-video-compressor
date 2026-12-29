@@ -352,7 +352,41 @@ def command_preview(plan: CompressionPlan) -> str:
 
 # ---------- Jobs ----------
 
-_slots = threading.BoundedSemaphore(max(settings.max_concurrent_jobs, 1))
+class _FifoSlots:
+    """Caps concurrent encodes and serves waiting jobs in arrival order."""
+
+    def __init__(self, capacity: int) -> None:
+        self._free = capacity
+        self._waiting: list[str] = []
+        self._cond = threading.Condition()
+
+    def enqueue(self, job_id: str) -> None:
+        with self._cond:
+            self._waiting.append(job_id)
+
+    def acquire(self, job_id: str, timeout: float) -> bool:
+        with self._cond:
+            if self._cond.wait_for(lambda: self._free > 0 and self._waiting[0] == job_id, timeout):
+                self._waiting.pop(0)
+                self._free -= 1
+                self._cond.notify_all()
+                return True
+            return False
+
+    def abandon(self, job_id: str) -> None:
+        with self._cond:
+            if job_id in self._waiting:
+                self._waiting.remove(job_id)
+                self._cond.notify_all()
+
+    def release(self) -> None:
+        with self._cond:
+            self._free += 1
+            self._cond.notify_all()
+
+
+_slots = _FifoSlots(max(settings.max_concurrent_jobs, 1))
+_start_lock = threading.Lock()
 
 
 @dataclass
@@ -489,12 +523,13 @@ class Job:
 
     def _wait_for_slot(self) -> bool:
         while not self._cancel.is_set():
-            if _slots.acquire(timeout=0.5):
+            if _slots.acquire(self.id, timeout=0.5):
                 if self._cancel.is_set():
                     _slots.release()
                     return False
                 return True
             self.version += 1  # queue position may have changed
+        _slots.abandon(self.id)
         return False
 
     def _finish_cancelled(self) -> None:
@@ -602,6 +637,11 @@ class Job:
 
 
 def start_job(config: CompressionSettings) -> Job:
+    with _start_lock:
+        return _start_job(config)
+
+
+def _start_job(config: CompressionSettings) -> Job:
     session = registry.get_video(config.video_id)
     if session is None or session.status != "ready" or session.analysis is None:
         raise LookupError("Vidéo introuvable ou import incomplet.")
@@ -628,6 +668,7 @@ def start_job(config: CompressionSettings) -> Job:
         download_name=download_name,
     )
     registry.add_job(job)
+    _slots.enqueue(job.id)
     session.touch()
     threading.Thread(target=job.run, name=f"job-{job_id}", daemon=True).start()
     return job
